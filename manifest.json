@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "NotebookLM Panel Position Adjuster",
+  "description": "Reorder Source, Chat, and Studio panels in Google NotebookLM page.",
+  "version": "1.0.0",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "*://notebooklm.google.com/*",
+    "*://notebooklm.google/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://notebooklm.google.com/*",
+        "*://notebooklm.google/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
